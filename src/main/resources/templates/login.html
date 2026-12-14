@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — NavaTech Workflow</title>
+    <script>
+        (function () {
+            const saved = localStorage.getItem('NavaTech_admin_theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-bs-theme', saved || (prefersDark ? 'dark' : 'light'));
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="dashboard-card auth-card p-4 p-md-5">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div class="d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white"
+                      style="width: 38px; height: 38px; background: linear-gradient(135deg, #4f46e5, #7c3aed);">
+                    <i class="bi bi-hexagon-fill fs-5"></i>
+                </span>
+                <span class="fs-5 brand-logo">NavaTech<span class="fw-normal text-body">.</span></span>
+            </div>
+            <button type="button" class="btn btn-outline-secondary rounded-circle p-2" id="themeToggleBtn"
+                    style="width: 38px; height: 38px;" title="Toggle Theme">
+                <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+            </button>
+        </div>
+
+        <h1 class="h4 fw-bold mb-1">Welcome Back</h1>
+        <p class="text-muted small mb-4">Sign in to manage enterprise workflows, cases, and governance.</p>
+
+        <div th:if="${param.error}" class="alert alert-danger py-2 small rounded-3">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Invalid credentials or your account has not yet been enabled by an AppAdmin.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-info py-2 small rounded-3">
+            <i class="bi bi-check-circle me-1"></i> You have been signed out securely.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label for="email" class="form-label small fw-semibold">Corporate Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="admin@navatech.io" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label small fw-semibold">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3"
+                    style="background-color: var(--primary-accent); border-color: var(--primary-accent);">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+            </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top">
+            <span class="small text-muted">Need workspace access?</span>
+            <a th:href="@{/register}" class="small fw-semibold text-decoration-none ms-1">Register an Account</a>
+        </div>
+        <div class="mt-3 p-2 rounded-3 bg-body-tertiary small text-muted text-center">
+            Default AppAdmin: <code>admin@navatech.io</code> / <code>Admin@123</code>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/auth.js}"></script>
+</body>
+</html>
